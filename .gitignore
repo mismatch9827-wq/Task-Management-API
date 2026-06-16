@@ -1,0 +1,17 @@
+**pycache**/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+
+.env
+
+.vscode/
+
+.idea/
+
+*.log
+__pycache__/
