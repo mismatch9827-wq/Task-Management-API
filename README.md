@@ -1,123 +1,195 @@
 # Task Management API
 
-A RESTful Task Management API built using FastAPI and MongoDB. This project allows users to create, retrieve, update, and delete tasks while demonstrating core backend development concepts such as API design, request validation, database integration, and CRUD operations.
+A full-stack Task Management application with a FastAPI backend and React frontend. Create, retrieve, update, and delete tasks with a modern, responsive UI. Features MongoDB integration, real-time updates, and Tailwind CSS styling.
 
 ## Features
 
-* Create new tasks
-* Retrieve all tasks
-* Retrieve a specific task by ID
-* Update existing tasks
-* Delete tasks
-* MongoDB integration using PyMongo
-* Request and response validation using Pydantic
-* Proper HTTP status codes and error handling
+* ✅ Create, read, update, and delete tasks
+* ✅ Mark tasks as complete/pending
+* ✅ Set priority levels and deadlines
+* ✅ Add descriptions to tasks
+* ✅ Real-time UI updates
+* ✅ Responsive design with Tailwind CSS
+* ✅ MongoDB integration with PyMongo
+* ✅ FastAPI with CORS support
+* ✅ Request validation with Pydantic
 
 ## Tech Stack
 
+### Backend
 * FastAPI
 * MongoDB
 * PyMongo
 * Pydantic
 * Uvicorn
 
+### Frontend
+* React 19
+* Vite
+* Tailwind CSS
+* React Hooks
+
 ## Project Structure
 
-task_management_api/
+```
+task-management-api/
+├── backend files (main.py, database.py, schemas.py, requirements.txt)
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── vite.config.js
+│   └── index.html
+└── README.md
+```
 
-├── database.py
+## Installation & Setup
 
-├── main.py
+### Prerequisites
+* Python 3.8+
+* Node.js 18+
+* MongoDB running locally on `mongodb://localhost:27017/`
 
-├── schemas.py
+### Backend Setup
 
-├── requirements.txt
-
-├── README.md
-
-└── .gitignore
-
-## Installation
-
-### Clone the repository
-
-git clone https://github.com/mismatch9827-wq/Task-Management-API
-
-cd task_management_api
-
-### Create a virtual environment
-
+1. Create and activate a virtual environment:
+```bash
 python -m venv .venv
+.venv\Scripts\activate  # Windows
+source .venv/bin/activate  # macOS/Linux
+```
 
-### Activate virtual environment
-
-Windows:
-
-.venv\Scripts\activate
-
-### Install dependencies
-
+2. Install Python dependencies:
+```bash
 pip install -r requirements.txt
+```
+
+3. Start the backend server:
+```bash
+uvicorn main:app --reload
+```
+Backend runs on: **http://localhost:8000**
+
+### Frontend Setup
+
+1. Navigate to the frontend folder:
+```bash
+cd frontend
+```
+
+2. Install Node dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm run dev
+```
+Frontend runs on: **http://localhost:5174**
 
 ### Start MongoDB
 
-Make sure MongoDB is running locally on:
-
-mongodb://localhost:27017/
-
-### Run the application
-
-uvicorn main:app --reload
+Ensure MongoDB is running locally:
+```bash
+mongod
+```
+Or if using MongoDB Atlas, update the connection string in `database.py`
 
 ## API Endpoints
 
-### Create Task
+All endpoints are prefixed with `http://localhost:8000`
 
-POST /tasks
+### Tasks
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/tasks/` | Create a new task |
+| GET | `/tasks/` | Get all tasks |
+| GET | `/tasks/{task_id}` | Get a specific task |
+| PUT | `/tasks/{task_id}` | Update a task |
+| DELETE | `/tasks/{task_id}` | Delete a task |
 
-### Get All Tasks
+### Example Task Payload
 
-GET /tasks
-
-### Get Task By ID
-
-GET /tasks/{task_id}
-
-### Update Task
-
-PUT /tasks/{task_id}
-
-### Delete Task
-
-DELETE /tasks/{task_id}
-
-## Example Task
-
+```json
 {
-"title": "Learn FastAPI",
-"description": "Build a CRUD API",
-"priority": "High",
-"deadline": "2026-06-20",
-"completed": false
+  "title": "Learn FastAPI",
+  "description": "Build a CRUD API with MongoDB",
+  "priority": "High",
+  "deadline": "2026-06-30",
+  "completed": false
 }
+```
+
+### Example Response
+
+```json
+{
+  "id": "507f1f77bcf86cd799439011",
+  "title": "Learn FastAPI",
+  "description": "Build a CRUD API with MongoDB",
+  "priority": "High",
+  "deadline": "2026-06-30",
+  "completed": false
+}
+```
+
+## Running the Complete Application
+
+### Terminal 1 - Start Backend
+```bash
+uvicorn main:app --reload
+```
+
+### Terminal 2 - Start Frontend
+```bash
+cd frontend
+npm run dev
+```
+
+Open your browser to **http://localhost:5174/** to use the application.
+
+## Usage
+
+1. Enter a task title (required) and optional description, priority, and deadline
+2. Click "Publish Task" to create the task
+3. View all tasks in the Task Board on the right
+4. Click "Pending/Completed" to toggle task status
+5. Click "Edit" to modify a task
+6. Click "Delete" to remove a task
+
+## API Documentation
+
+Once the backend is running, view interactive API docs at:
+- Swagger UI: **http://localhost:8000/docs**
+- ReDoc: **http://localhost:8000/redoc**
 
 ## Learning Outcomes
 
-This project helped me understand:
+This full-stack project demonstrates:
 
 * REST API development with FastAPI
-* CRUD operations
-* MongoDB integration
-* Pydantic data validation
+* CRUD operations and database design
+* MongoDB integration with PyMongo
+* Pydantic data validation and serialization
 * ObjectId handling in MongoDB
-* HTTP status codes and exception handling
-* API testing using Swagger UI
+* HTTP status codes and error handling
+* React hooks (useState, useEffect)
+* Fetch API for client-server communication
+* Tailwind CSS for responsive styling
+* Vite for modern frontend tooling
+* CORS configuration for cross-origin requests
 
 ## Future Improvements
 
-* Task completion endpoint
-* Filtering and sorting
-* Authentication and authorization
-* Pagination
-* Docker support
-* Frontend integration with React
+* User authentication and authorization
+* Task categories/tags
+* Filtering and sorting options
+* Pagination for large task lists
+* Task attachments
+* Email notifications
+* Docker containerization
+* Unit and integration tests
+* Deployment to cloud platform
