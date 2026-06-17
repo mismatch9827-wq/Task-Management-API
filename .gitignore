@@ -1,17 +1,20 @@
-**pycache**/
+# Frontend / Node dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Python / FastAPI backend dependencies
+__pycache__/
 *.pyc
 *.pyo
 *.pyd
-
-.venv/
-venv/
+.Python
 env/
-
+venv/
 .env
+.pytest_cache/
 
-.vscode/
-
-.idea/
-
-*.log
-__pycache__/
+# Operating System files
+.DS_Store
+Thumbs.db
